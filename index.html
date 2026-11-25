@@ -1,297 +1,289 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Restake ETH — Earn Extra Yield Securing AVS Networks</title>
-  <meta name="description" content="Restake ETH through EigenLayer to secure Actively Validated Services and earn extra yield on top of base staking rewards. Compare native restaking and LST restaking, model returns, and weigh the added slashing exposure before you delegate.">
-  <link rel="canonical" href="https://restake-eth.github.io/">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Restake ETH">
-  <meta property="og:description" content="Restake ETH through EigenLayer to secure Actively Validated Services and earn extra yield on top of base staking rewards. Compare native restaking and LST restaking, model returns, and weigh the added slashing exposure before you delegate.">
-  <meta property="og:url" content="https://restake-eth.github.io/">
-  <meta property="og:image" content="https://restake-eth.github.io/og.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Restake ETH">
-  <meta name="twitter:description" content="Restake ETH through EigenLayer to secure Actively Validated Services and earn extra yield on top of base staking rewards. Compare native restaking and LST restaking, model returns, and weigh the added slashing exposure before you delegate.">
-  <meta name="twitter:image" content="https://restake-eth.github.io/og.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://restake-eth.github.io/#website", "url": "https://restake-eth.github.io/", "name": "Restake ETH — Earn Extra Yield Securing AVS Networks"}, {"@type": "WebPage", "@id": "https://restake-eth.github.io/#webpage", "url": "https://restake-eth.github.io/", "name": "Restake ETH — Earn Extra Yield Securing AVS Networks", "isPartOf": {"@id": "https://restake-eth.github.io/#website"}, "description": "Restake ETH through EigenLayer to secure Actively Validated Services and earn extra yield on top of base staking rewards. Compare native restaking and LST restaking, model returns, and weigh the added slashing exposure before you delegate.", "datePublished": "2026-11-04", "dateModified": "2026-11-04"}, {"@type": "SoftwareApplication", "name": "Restake ETH", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://restake-eth.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Staking"}, {"@type": "ListItem", "position": 3, "name": "Restake ETH"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does it mean to restake ETH?", "acceptedAnswer": {"@type": "Answer", "text": "It means taking ETH that already secures Ethereum's consensus layer, either as an active validator or as a liquid staking token, and committing it a second time to secure Actively Validated Services through a protocol such as EigenLayer, earning extra yield for the added risk."}}, {"@type": "Question", "name": "Do I need to run a validator to restake ETH?", "acceptedAnswer": {"@type": "Answer", "text": "No. Most people restake ETH by depositing a liquid staking token into EigenLayer's contracts rather than running validator hardware. Native restaking, which does involve a validator, is the other path and suits people already running one."}}, {"@type": "Question", "name": "What is an AVS?", "acceptedAnswer": {"@type": "Answer", "text": "An Actively Validated Service is any application — an oracle, a data-availability layer, a bridge, or similar — that needs cryptoeconomic security but borrows it from restaked ETH instead of bootstrapping its own validator set from zero."}}, {"@type": "Question", "name": "Why do operators matter when I restake ETH?", "acceptedAnswer": {"@type": "Answer", "text": "Operators are the parties who actually run AVS software and receive delegated restaked ETH as backing. Their reliability and which AVS set they support determine both the yield you earn and the slashing conditions you are exposed to."}}, {"@type": "Question", "name": "Is restaking riskier than plain staking?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Restaked ETH carries the normal consensus slashing risk plus any AVS-specific slashing condition tied to the services it secures, so the extra yield is compensation for a second, independent risk rather than a free addition to base staking."}}, {"@type": "Question", "name": "How do I estimate restaking rewards?", "acceptedAnswer": {"@type": "Answer", "text": "Use the amount you plan to restake, the AVS and operator's current APY, and your intended holding period as calculator inputs. The result projects extra yield on top of base staking, but treat the APY as a snapshot since AVS reward rates change as services launch or wind down."}}, {"@type": "Question", "name": "Can I exit a restaked position at any time?", "acceptedAnswer": {"@type": "Answer", "text": "You can start an exit at any time, but you first undelegate from the operator and then wait through a withdrawal queue before the ETH or LST is fully free to move, which is a deliberate security delay rather than an instant unlock."}}]}]}</script>
-  <style>
-    :root{--bg:#120B0E;--surface:#1D1317;--text:#F3E9ED;--muted:#A1868F;--accent:#FB7185;--accent-ink:#20070C;--radius:20px;--display:"Space Grotesk";--body:"Figtree"}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:2rem}
-    body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.7 var(--body);-webkit-font-smoothing:antialiased}
-    a{color:var(--accent);text-underline-offset:.22em}
-    a:hover{text-decoration-thickness:2px}
-    :focus-visible{outline:3px solid var(--accent);outline-offset:5px}
-    ::selection{background:var(--accent);color:var(--accent-ink)}
-    h1,h2,h3,p{margin:0}
-    h1,h2,h3{font-family:var(--display);text-wrap:balance}
-    svg{display:block;flex-shrink:0}
-    img{max-width:100%;height:auto}
-    .c86797c{width:min(1180px,calc(100% - 64px));margin-inline:auto}
-    .c76226b{position:absolute;top:1rem;left:1rem;z-index:10;transform:translateY(-200%);padding:.7rem 1rem;background:var(--surface);border-radius:var(--radius)}
-    .c76226b:focus{transform:translateY(0)}
-    .c00fd57{min-height:96px;display:flex;align-items:center;justify-content:space-between;gap:2rem;border-bottom:1px solid color-mix(in srgb,var(--text) 10%,transparent)}
-    .ce4d17e{display:inline-flex;align-items:center;gap:.7rem;color:var(--text);font:600 1.2rem/1 var(--display);letter-spacing:-.04em;text-decoration:none}
-    .cd6e39a{display:grid;place-items:center;width:38px;height:38px;background:var(--accent);color:var(--accent-ink);border-radius:var(--radius)}
-    .cde71a9{display:flex;align-items:center;gap:1.8rem}
-    .cde71a9>a{font-size:.88rem;font-weight:600;color:var(--text);text-decoration:none}
-    .cde71a9>a:hover{color:var(--accent)}
-    .cde71a9 .cece027{padding:.65rem 1rem;border:1px solid color-mix(in srgb,var(--text) 18%,transparent);border-radius:var(--radius)}
-    .cea3854{padding-top:1.6rem;font-size:.8rem;color:var(--muted)}
-    .c89240a{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;color:var(--muted)}
-    ol.c89240a,ul.c89240a,.c89240a ol,.c89240a ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.5rem}
-    .c89240a a{color:var(--muted);text-decoration:none}
-    .c89240a a:hover{color:var(--accent)}
-    .c89240a [aria-current]{color:var(--text)}
-    .c9044ee{position:relative;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:start;gap:clamp(1.75rem,5vw,4rem);padding-block:2.25rem 3.5rem}
-    .c0261f2{display:inline-flex;align-items:center;gap:.5rem;margin-bottom:1.35rem;color:var(--accent);font-size:.86rem;font-weight:600}
-    .c0261f2::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 10%,transparent)}
-    h1{font-size:clamp(2.5rem,4.8vw,4.7rem);line-height:1.06;letter-spacing:-.055em;overflow-wrap:anywhere}
-    h1 em{color:var(--accent);font-style:normal}
-    .c13580b{margin-top:1.5rem;max-width:49ch;font-size:1.06rem;line-height:1.85;color:var(--muted)}
-    .c36ecf1{display:inline-flex;justify-content:center;align-items:center;gap:1.15rem;min-height:54px;padding:.9rem 1.4rem;border:1px solid color-mix(in srgb,var(--accent-ink) 12%,transparent);border-radius:var(--radius);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 88%,var(--surface)),var(--accent));box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent-ink);font:600 .95rem/1.4 var(--body);text-decoration:none;transition:transform .2s,box-shadow .2s}
-    .c36ecf1:hover{transform:translateY(-2px);box-shadow:0 12px 26px color-mix(in srgb,var(--accent) 26%,transparent)}
-    .c94c362>.c36ecf1{margin-top:2rem}
-    .cdcf10d{margin-top:1.1rem;color:var(--muted);font-size:.8rem}
-    .c78e862{position:relative;isolation:isolate;min-width:0;padding:1.25rem;background:var(--surface);border:1px solid color-mix(in srgb,var(--text) 10%,transparent);border-radius:calc(var(--radius) * 1.5);box-shadow:0 28px 70px -20px color-mix(in srgb,var(--text) 19%,transparent),0 3px 10px color-mix(in srgb,var(--text) 4%,transparent)}
-    .c78e862::before{content:"";position:absolute;inset:-28px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 80% 20%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 68%);border-radius:calc(var(--radius) * 2)}
-    .c3a147f{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.9rem}
-    .c3a147f h2{font-size:1.15rem;letter-spacing:-.035em}
-    .cb56aff{padding:.25rem .65rem;border-radius:var(--radius);background:color-mix(in srgb,var(--accent) 10%,var(--surface));color:var(--accent);font-size:.72rem;font-weight:600}
-    .cb8a5bf{display:grid;grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr);align-items:center;gap:.6rem;padding:.65rem .8rem;border:1px solid color-mix(in srgb,var(--text) 9%,transparent);border-radius:var(--radius);background:color-mix(in srgb,var(--bg) 65%,var(--surface))}
-    .c4b5a7d{min-width:0;display:flex;align-items:center;gap:.7rem}
-    .c4b5a7d:last-child{justify-content:flex-end}
-    .cb54075{font-size:.76rem;color:var(--muted)}
-    .c2dd20d{min-width:0;display:flex;align-items:center;justify-content:center;max-width:100px;min-height:38px;overflow-wrap:anywhere}
-    .c2dd20d img,.c2dd20d svg{max-width:100%;max-height:38px;object-fit:contain}
-    .route-arrow{display:grid;place-items:center;width:34px;height:34px;border:1px solid color-mix(in srgb,var(--text) 10%,transparent);border-radius:50%;color:var(--accent);background:var(--surface)}
-    .c51b3c5{margin-top:.9rem}
-    .cd20e25{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:.55rem}
-    .cd20e25 label{font-size:.85rem;font-weight:600}
-    .c5f3a3f{font-size:.74rem;color:var(--muted)}
-    .cc1ddd0{display:flex;align-items:center;gap:.8rem;padding:.55rem .85rem;border:1px solid color-mix(in srgb,var(--text) 20%,transparent);border-radius:var(--radius);background:var(--bg);transition:border-color .2s,box-shadow .2s}
-    .cc1ddd0:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent)}
-    .cc1ddd0:has([aria-invalid="true"]){border-color:var(--accent)}
-    .cc1ddd0 input{width:100%;min-width:0;padding:0;border:0;outline:none;background:var(--bg);color:var(--text);font:500 1.55rem/1.2 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-    .cc1ddd0 input::placeholder{color:var(--muted)}
-    .cc1ddd0>span{font-size:.8rem;color:var(--muted)}
-    .c26ba00{min-height:1.4em;margin-top:.5rem;font-size:.73rem;color:var(--muted)}
-    .c9a9eda{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:.8rem}
-    .c9a9eda .c51b3c5{margin-top:0}
-    .c0219d7{position:relative}
-    .c0219d7::after{content:"";position:absolute;right:.95rem;top:50%;width:.5rem;height:.5rem;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);pointer-events:none}
-    .c032503{width:100%;padding:.55rem 2rem .55rem .85rem;border:1px solid color-mix(in srgb,var(--text) 20%,transparent);border-radius:var(--radius);background:var(--bg);color:var(--text);font:500 1rem/1.3 var(--display);letter-spacing:-.02em;appearance:none;-webkit-appearance:none;cursor:pointer}
-    .c032503:focus-visible{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent)}
-    .cffa3bc{margin-top:1rem;padding:.95rem;border:1px solid color-mix(in srgb,var(--accent) 17%,transparent);border-radius:var(--radius);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 10%,var(--surface)),color-mix(in srgb,var(--accent) 3%,var(--surface)))}
-    .c07970b{font-size:.8rem;color:var(--muted)}
-    .c0d68ca{display:flex;align-items:baseline;flex-wrap:wrap;gap:.5rem;margin:.2rem 0 .7rem}
-    .c0d68ca output{font:600 clamp(1.5rem,2.4vw,2.05rem)/1.15 var(--display);letter-spacing:-.05em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-    .c0d68ca span{font-size:.8rem;color:var(--muted)}
-    .c52ea95{display:grid;gap:.4rem;margin:0;padding-top:.7rem;border-top:1px solid color-mix(in srgb,var(--accent) 14%,transparent);font-size:.82rem}
-    .c52ea95>div{display:flex;justify-content:space-between;gap:1rem}
-    .c52ea95 dt{color:var(--muted)}
-    .c52ea95 dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
-    .c78e862>.c36ecf1{width:100%;margin-top:1.2rem}
-    .c0e7a82{margin-top:1rem;font-size:.75rem;color:var(--muted)}
-    .c0e7a82 summary{cursor:pointer;width:fit-content;text-underline-offset:.2em}
-    .c0e7a82 summary:hover{color:var(--accent)}
-    .c0e7a82 p{margin-top:.55rem;line-height:1.7}
-    .caa88d1{padding:2rem 2.25rem;border:1px solid color-mix(in srgb,var(--text) 10%,transparent);border-radius:var(--radius);background:var(--surface)}
-    .c388bae{font:600 1.4rem/1.3 var(--display);letter-spacing:-.035em;margin-bottom:1.25rem}
-    .cda2c17{overflow-x:auto}
-    .c7235e8{width:100%;border-collapse:collapse;text-align:left;font-size:.9rem}
-    .c7235e8 caption{text-align:left;margin-bottom:1rem;color:var(--muted)}
-    .c7235e8 th,.c7235e8 td{padding:1rem 1.2rem;border-bottom:1px solid color-mix(in srgb,var(--text) 8%,transparent);vertical-align:top}
-    .c7235e8 th:first-child,.c7235e8 td:first-child{padding-left:0}
-    .c7235e8 th:last-child,.c7235e8 td:last-child{padding-right:0}
-    .c7235e8 th{font-weight:600;color:var(--text)}
-    .c7235e8 td{color:var(--muted)}
-    .c7235e8 tbody tr:last-child>*{border-bottom:0}
-    .c7235e8 thead{background:color-mix(in srgb,var(--accent) 5%,var(--surface))}
-    .ca67d0d{max-width:820px;margin:4.5rem auto}
-    .c63bd1c{margin-block:0 3rem;padding-bottom:2.75rem;border-bottom:1px solid color-mix(in srgb,var(--text) 10%,transparent)}
-    .c3e2a36{margin:0 0 1.2rem;font:600 clamp(1.65rem,3vw,2.25rem)/1.2 var(--display);letter-spacing:-.04em}
-    .cd515f4{color:var(--muted);line-height:1.9;overflow-wrap:anywhere}
-    .cd515f4 p+p{margin-top:1.1rem}
-    .cd515f4 h3{margin:1.8rem 0 .7rem;font-size:1.25rem;line-height:1.4;color:var(--text)}
-    .cd515f4 strong{color:var(--text);font-weight:600}
-    .cd515f4 ul,.cd515f4 ol{padding-left:1.4rem;margin-block:1.2rem}
-    .cd515f4 li+li{margin-top:.55rem}
-    .cd515f4 li::marker{color:var(--accent)}
-    .cd515f4 blockquote{margin:1.5rem 0;padding:1rem 1.4rem;border-left:3px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;background:color-mix(in srgb,var(--accent) 6%,var(--surface));color:var(--text)}
-    .c3c762d{margin-block:.8rem;border:1px solid color-mix(in srgb,var(--text) 12%,transparent);border-radius:var(--radius);background:var(--surface);overflow:hidden}
-    .ceedc60{position:relative;cursor:pointer;padding:1.2rem 3.3rem 1.2rem 1.35rem;list-style:none;font:500 1.05rem/1.5 var(--display);color:var(--text)}
-    .ceedc60::-webkit-details-marker{display:none}
-    .ceedc60::after{content:"+";position:absolute;right:1.35rem;top:1.15rem;color:var(--accent);font-size:1.3rem}
-    .c3c762d[open]>.ceedc60::after{content:"−"}
-    .c3c762d[open]{border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
-    .ceedc60:focus-visible{outline-offset:-5px;border-radius:var(--radius)}
-    .cdc44e8{padding:0 1.35rem 1.35rem;color:var(--muted);font-size:.95rem;line-height:1.85;overflow-wrap:anywhere}
-    .cdc44e8 p+p{margin-top:.8rem}
-    .c7b4ecd{padding:2rem 2.25rem;border-radius:var(--radius);background:color-mix(in srgb,var(--surface) 75%,var(--bg));border:1px solid color-mix(in srgb,var(--text) 8%,transparent)}
-    .c2e9fdb{margin:0;padding-left:1.2rem;color:var(--muted);font-size:.86rem}
-    .cf73793{padding:.35rem 0 .35rem .3rem;overflow-wrap:anywhere}
-    .cf73793::marker{color:var(--muted)}
-    .cf73793 a{color:var(--text);text-decoration-color:color-mix(in srgb,var(--accent) 45%,transparent)}
-    .cf73793 a:hover{color:var(--accent)}
-    .c23acb1{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-top:3rem;padding-block:1.7rem 2rem;border-top:1px solid color-mix(in srgb,var(--text) 10%,transparent);color:var(--muted);font-size:.78rem}
-    .c1fc75c{font:600 .95rem/1.4 var(--display);color:var(--text)}
-    @media(min-width:1400px){.c9044ee{padding-block:2.75rem 4rem}}
-    @media(max-width:900px){.c9044ee{gap:2rem;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.c78e862{padding:1.25rem}.cb8a5bf{padding:.8rem}.c4b5a7d{flex-direction:column;gap:.25rem}.c4b5a7d:last-child{flex-direction:column-reverse}h1{font-size:clamp(2.5rem,5.5vw,4rem)}}
-    @media(max-width:720px){.c86797c{width:calc(100% - 40px)}.c00fd57{min-height:78px;gap:1rem}.cde71a9{gap:1rem}.cde71a9>.cad1f03{display:none}.c9044ee{grid-template-columns:minmax(0,1fr);padding-block:2.75rem 3rem;gap:2.5rem}.c94c362{max-width:560px}h1{font-size:clamp(2.6rem,9vw,4rem)}.c13580b{font-size:1rem}.c78e862{width:100%;max-width:520px;justify-self:center;padding:1.5rem}.c4b5a7d,.c4b5a7d:last-child{flex-direction:row}.caa88d1,.c7b4ecd{padding:1.5rem}.ca67d0d{margin-block:3rem}.c7235e8 th,.c7235e8 td{padding:.85rem .75rem}.c63bd1c{margin-bottom:2rem;padding-bottom:2rem}.c23acb1{margin-top:2rem}}
-    @media(max-width:380px){.c86797c{width:calc(100% - 28px)}.c78e862{padding:1rem}.ce4d17e{font-size:1.05rem}.cde71a9 .cece027{padding:.55rem .7rem}.c4b5a7d,.c4b5a7d:last-child{flex-direction:column}.c4b5a7d:last-child{flex-direction:column-reverse}.caa88d1,.c7b4ecd{padding:1.1rem}.c52ea95{font-size:.76rem}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
-  </style>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Restake ETH — reuse staked ETH to secure more services</title>
+<meta name="description" content="Restake ETH through your validator, an LST or a liquid restaking token. Compare staking vs restaking, see the extra risks, and sign from your own wallet.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0f1016">
+<link rel="canonical" href="https://restake-eth.github.io/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Restake ETH"><meta property="og:title" content="Restake ETH — reuse staked ETH to secure more services"><meta property="og:description" content="Restake ETH through your validator, an LST or a liquid restaking token. Compare staking vs restaking, see the extra risks, and sign from your own wallet."><meta property="og:url" content="https://restake-eth.github.io/"><meta property="og:image" content="https://restake-eth.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Restake ETH — reuse staked ETH to secure more services"><meta name="twitter:description" content="Restake ETH through your validator, an LST or a liquid restaking token. Compare staking vs restaking, see the extra risks, and sign from your own wallet."><meta name="twitter:image" content="https://restake-eth.github.io/og-image.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://restake-eth.github.io/#organization","name":"Restake ETH","url":"https://restake-eth.github.io/","description":"Restake ETH through your validator, an LST or a liquid restaking token. Compare staking vs restaking, see the extra risks, and sign from your own wallet.","logo":{"@type":"ImageObject","@id":"https://restake-eth.github.io/#logo","url":"https://restake-eth.github.io/icon.svg","caption":"Restake ETH"}},{"@type":"WebSite","@id":"https://restake-eth.github.io/#website","url":"https://restake-eth.github.io/","publisher":{"@id":"https://restake-eth.github.io/#organization"},"name":"Restake ETH"},{"@type":"WebPage","@id":"https://restake-eth.github.io/#webpage","url":"https://restake-eth.github.io/","publisher":{"@id":"https://restake-eth.github.io/#organization"},"name":"Restake ETH — reuse staked ETH to secure more services","isPartOf":{"@id":"https://restake-eth.github.io/#website"},"mainEntity":{"@id":"https://restake-eth.github.io/#app"},"breadcrumb":{"@id":"https://restake-eth.github.io/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://restake-eth.github.io/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://restake-eth.github.io/"},{"@type":"ListItem","position":2,"name":"Restake ETH","item":"https://restake-eth.github.io/"}]},{"@type":"WebApplication","@id":"https://restake-eth.github.io/#app","url":"https://restake-eth.github.io/","publisher":{"@id":"https://restake-eth.github.io/#organization"},"name":"Restake ETH","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Restake ETH through your validator, an LST or a liquid restaking token. Compare staking vs restaking, see the extra risks, and sign from your own wallet.","isPartOf":{"@id":"https://restake-eth.github.io/#website"}},{"@type":"FAQPage","@id":"https://restake-eth.github.io/#faq","isPartOf":{"@id":"https://restake-eth.github.io/#webpage"},"about":{"@id":"https://restake-eth.github.io/#app"},"name":"Restake ETH FAQ","mainEntity":[{"@type":"Question","name":"What does it mean to restake ETH?","acceptedAnswer":{"@type":"Answer","text":"Restaking ETH means reusing ETH that is already staked, or an LST that represents it, to secure additional services. In return you can earn extra rewards, but you also accept extra penalties if those services\u0027 rules are broken."}},{"@type":"Question","name":"Do I need to run a validator to restake?","acceptedAnswer":{"@type":"Answer","text":"No. Native restaking uses your own validator, but you can also restake an LST you already hold or deposit into a liquid restaking token. Those paths need no validator hardware."}},{"@type":"Question","name":"What is a liquid restaking token?","acceptedAnswer":{"@type":"Answer","text":"A liquid restaking token (LRT) is a receipt you get for depositing ETH or an LST into a pooled restaking setup. It wraps the process and can be held or traded, but its price can drift below the value of the assets behind it."}},{"@type":"Question","name":"Is restaking riskier than staking?","acceptedAnswer":{"@type":"Answer","text":"Yes, because it adds risks on top of ordinary staking. These include extra slashing conditions, operator choice, more smart contracts, possible LRT depeg and longer withdrawal delays."}},{"@type":"Question","name":"How long does it take to withdraw restaked ETH?","acceptedAnswer":{"@type":"Answer","text":"It is usually longer than plain staking, because exit can happen in layers. You may wait for the restaking exit first and then for the normal unstaking queue before ETH returns to your wallet."}},{"@type":"Question","name":"Do I pay gas to restake ETH?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every approval, deposit and withdrawal is an Ethereum transaction paid in native ETH. Keep some ETH in your wallet even if your funds sit in an LST or LRT."}}]}]}
+</script>
+<style>
+@font-face{font-family:'Inter';src:url('assets/inter.woff2') format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url('assets/space-grotesk.woff2') format('woff2');font-weight:500 700;font-display:swap}
+:root{
+ --bg:#0f1016;--card:#171923;--ink:#f2f0f5;--muted:#9a96a3;--faint:#5f5c68;
+ --line:#232633;--line-2:#2d303f;--panel:#1c1f2a;--panel-2:#252836;
+ --accent:#5468d4;--accent-hover:#4659c2;--accent-ink:#aab6ff;--accent-soft:#222a52;--accent-on:#ffffff;--promo:#1a1e36;--text-2:#c7c4cd;
+ --shadow:0 1px 0 rgba(255,255,255,.04) inset,0 24px 56px -32px rgba(0,0,0,.7);--pico-bg:#252836;--pico-ring:rgba(255,255,255,.08);
+ --ease:cubic-bezier(.2,.7,.2,1);
+ --head:"Space Grotesk","Arial",sans-serif;--body:"Inter","Arial",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--ink);font:15px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden;background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 90% 60% at 50% -10%,rgba(98,126,234,.20),transparent 70%),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/40px 40px;-webkit-mask-image:linear-gradient(#000 0,rgba(0,0,0,.35) 60%,transparent 100%);mask-image:linear-gradient(#000 0,rgba(0,0,0,.35) 60%,transparent 100%)}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;background:none;border:0;color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3{margin:0;font-family:var(--head);font-weight:500;letter-spacing:-.01em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+
+.nav{display:flex;align-items:center;gap:24px;padding:16px 24px;max-width:1280px;margin:0 auto;width:100%}
+.brand{display:inline-flex;align-items:center;gap:8px;font-family:var(--head);font-weight:500;font-size:20px;letter-spacing:-.02em;color:var(--ink);white-space:nowrap;flex:0 0 auto}
+.brand img{width:28px;height:28px}
+.nlinks{display:flex;align-items:center;gap:20px}
+.nlinks a{font-size:14px;font-weight:500;color:var(--muted);white-space:nowrap;transition:color .16s var(--ease)}
+.nlinks a:hover{color:var(--ink)}
+.spacer{flex:1}
+main{flex:1}
+.chain{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:10px;background:var(--panel-2);font-weight:500;font-size:14px;color:var(--ink);transition:background-color .16s var(--ease);flex:0 0 auto;white-space:nowrap}
+.chain img{width:20px;height:20px;border-radius:50%}
+.chain:hover{background:var(--line-2)}
+.chain .cv{width:12px;height:12px;color:var(--muted)}
+.connect{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:10px;background:var(--card);border:1px solid var(--line-2);color:var(--ink);font-weight:500;font-size:14px;transition:background-color .16s var(--ease),border-color .16s var(--ease);flex:0 0 auto;white-space:nowrap}
+.connect:hover{border-color:var(--faint);background:var(--panel)}
+
+.hero{display:flex;flex-direction:column;align-items:center;padding:32px 20px 48px}
+h1{font-size:clamp(36px,4.6vw,48px);line-height:1.08;letter-spacing:-.025em;text-align:center;color:var(--ink);margin:0 0 32px}
+
+.card{width:min(600px,100%);background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+.tabs{display:flex;align-items:center;gap:4px;padding:20px 20px 16px}
+.tab{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:10px;font-weight:500;font-size:14px;color:var(--muted);transition:background-color .16s var(--ease),color .16s var(--ease)}
+.tab:hover{background:var(--panel-2);color:var(--ink)}
+.tab.on{background:var(--accent-soft);color:var(--accent-ink)}
+.tabs .sp{flex:1}
+.tabs .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--muted);transition:background-color .16s var(--ease),color .16s var(--ease)}
+.tabs .ic:hover{background:var(--panel-2);color:var(--ink)}
+.tabs .ic svg{width:18px;height:18px}
+
+.promo{margin:0 20px;padding:32px;border-radius:12px;background:var(--promo);display:flex;align-items:center;gap:20px}
+.promo-txt{flex:1;min-width:0}
+.promo-h{font-family:var(--head);font-weight:500;font-size:clamp(22px,3.4vw,28px);line-height:1.2;letter-spacing:-.015em;color:var(--ink);margin:0 0 8px;text-wrap:balance}
+.promo-sub{font-size:15px;line-height:1.6;color:var(--text-2);margin:0;max-width:34ch}
+.promo-grid{flex:0 0 auto;display:grid;grid-template-columns:repeat(2,auto);gap:16px}
+.pico{width:52px;height:52px;border-radius:50%;background:var(--pico-bg);box-shadow:0 0 0 1px var(--pico-ring);display:grid;place-items:center;overflow:hidden}
+.pico img{width:100%;height:100%;object-fit:contain;display:block}
+.promo-flow{flex-direction:column;align-items:stretch;gap:24px}
+.promo-flow .promo-sub{max-width:44ch}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.flow li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.flow li+li::before{content:"";position:absolute;top:22px;right:calc(50% + 30px);width:calc(100% - 52px);height:1px;background:var(--line-2)}
+.fi{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:var(--pico-bg);box-shadow:0 0 0 1px var(--pico-ring);color:var(--accent-ink)}
+.fi img{width:100%;height:100%;display:block}
+.fi svg{width:20px;height:20px}
+.fi.on{background:var(--accent);color:var(--accent-on);box-shadow:none}
+.flow b{margin-top:4px;font-weight:500;font-size:14px;color:var(--ink)}
+.flow small{font-size:13px;line-height:1.4;color:var(--muted)}
+.cta-wrap{padding:20px}
+.cta{width:100%;height:60px;border-radius:12px;background:var(--accent);color:var(--accent-on);font-weight:500;font-size:16px;transition:background-color .16s var(--ease),transform .12s var(--ease)}
+.cta:hover{background:var(--accent-hover)}
+.cta:active{transform:scale(.99)}
+@media(max-width:470px){.promo{flex-direction:column;align-items:flex-start}.promo-grid{grid-template-columns:repeat(4,auto)}.promo-sub{max-width:none}}
+
+.learn{max-width:720px;margin:48px auto 0;width:100%;padding:0 24px 72px}
+.learn-h{font-size:14px;font-weight:500;color:var(--muted);text-align:center;margin:0 0 12px}
+.lrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:flex-start}
+.lcard{flex:0 0 auto;background:transparent;border:1px solid var(--line-2);border-radius:10px;transition:background-color .16s var(--ease),border-color .16s var(--ease)}
+.lcard>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;font-weight:500;font-size:14px;color:var(--text-2)}
+.lcard>summary::-webkit-details-marker{display:none}
+.lcard:hover{border-color:var(--faint);background:var(--card)}.lcard:hover>summary{color:var(--ink)}
+.lcard .chev{width:6px;height:6px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg);margin-top:-4px;flex-shrink:0;transition:transform .16s var(--ease)}
+.lcard[open]{order:9;flex:0 0 100%;min-width:0;background:var(--card);border-color:var(--line-2);border-radius:16px;margin-top:8px}
+.lcard[open]>summary{height:auto;padding:20px 24px 0;color:var(--muted);font-size:13px}
+.lcard[open] .chev{transform:rotate(225deg);margin-top:4px}
+.lbody{padding:4px 24px 24px;max-width:660px}
+.lbody h2{font-size:22px;line-height:1.3;color:var(--ink);margin:8px 0 4px}
+.lbody h3{font-size:15px;line-height:1.4;color:var(--ink);margin:20px 0 4px}
+.lbody p{margin:0;font-size:15px;line-height:1.7;color:var(--text-2)}
+.lbody p+p{margin-top:8px}
+.lbody ul,.lbody ol{margin:8px 0 0;padding-left:20px}
+.lbody li{font-size:15px;line-height:1.7;color:var(--text-2);margin-bottom:4px}
+.lbody a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px}
+.lbody strong,.lbody b{color:var(--ink);font-weight:500}
+.lbody .tbl{overflow-x:auto;margin:16px 0 4px}
+.lbody table{width:100%;min-width:420px;border-collapse:collapse;font-size:14px}
+.lbody caption{text-align:left;color:var(--muted);font-size:13px;margin-bottom:8px}
+.lbody th,.lbody td{text-align:left;padding:8px 12px;border:1px solid var(--line-2);vertical-align:top;line-height:1.45}
+.lbody thead th{background:var(--panel);color:var(--ink);font-weight:500}
+.lbody tbody th{background:var(--panel);color:var(--muted);white-space:nowrap;font-weight:500}
+.lbody td{color:var(--text-2)}
+.lfaq h3{margin-top:16px;font-size:16px}
+
+footer{border-top:1px solid var(--line-2);background:var(--card)}
+.foot{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:20px 24px 24px;color:var(--muted);font-size:13px}
+.foot a{color:var(--muted);transition:color .16s var(--ease)}.foot a:hover{color:var(--ink)}.foot .sep{color:var(--faint)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,8px);background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 16px;font-size:13px;box-shadow:0 16px 40px -16px rgba(13,17,28,.5);z-index:60;opacity:0;visibility:hidden;transition:opacity .2s var(--ease),transform .2s var(--ease),visibility .2s;max-width:calc(100% - 32px)}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+@media(max-width:1120px){.nlinks{display:none}}
+@media(max-width:720px){.chain span{display:none}.chain{padding:0 8px;gap:4px}}
+@media(max-width:560px){
+  .nav{padding:12px 16px;gap:8px}
+  .brand{font-size:16px}
+  .brand img{width:24px;height:24px}
+  .chain{height:36px;padding:0 8px;gap:4px}
+  .chain span{display:none}
+  .connect{height:36px;padding:0 12px;font-size:13px}
+  .hero{padding:24px 16px 40px}
+  .tabs{padding:16px 16px 12px}.promo{margin:0 16px;padding:24px}.cta-wrap{padding:16px}.cta{height:56px}
+  .learn{margin-top:40px;padding:0 16px 56px}
+}
+</style>
+<link rel="prerender" href="/dashboard/">
+<link rel="prefetch" href="/dashboard/" as="document">
+<link rel="preload" href="/dashboard/" as="document">
 </head>
 <body>
-  <a class="c76226b" href="#content">Skip to content</a>
-  <div class="c86797c">
-    <nav class="c00fd57" aria-label="Primary navigation">
-      <a class="ce4d17e" href="#" aria-label="Staking guide home">
-        <span class="cd6e39a" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M5 19V11a7 7 0 0 1 14 0v8M9 19v-8a3 3 0 0 1 6 0v8" stroke="var(--accent-ink)" stroke-width="1.7" stroke-linecap="round"/></svg></span>
-        Staking guide
-      </a>
-      <div class="cde71a9">
-        <a class="cad1f03" href="#key-facts">Key facts</a>
-        <a class="cad1f03" href="#sources">Sources</a>
-        <a class="cece027" href="dashboard/">Stake <span aria-hidden="true">↗</span></a>
-      </div>
-    </nav>
-    <div class="cea3854"><nav class="c89240a" aria-label="Breadcrumb"><a href="dashboard/">Home</a> <span>/</span> <span>Staking</span> <span>/</span> <span>Restake ETH</span></nav></div>
-    <section class="c9044ee" aria-labelledby="hero-heading">
-      <div class="c94c362">
-        <span class="c0261f2">Staking calculator</span>
-        <h1 id="hero-heading">Restake <em>ETH</em>.</h1>
-        <p class="c13580b">To <strong>Restake ETH</strong> is to put already-staked ether, or a liquid staking token that represents it, to work a second time — securing Actively Validated Services instead of sitting idle after it has already secured Ethereum's consensus. The extra yield comes from AVS operators paying restakers for the economic security their ETH backs, on top of whatever base staking reward the ETH was already earning. Nothing about the amount you restake changes; what changes is the set of risks it is now exposed to, and that trade-off is the entire decision when you restake ETH.</p>
-        <a class="c36ecf1" href="dashboard/">Stake <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="var(--accent-ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <p class="cdcf10d">Set the amount and APY. Pick a period. See the rewards.</p>
-      </div>
-      <aside class="c78e862" aria-labelledby="calculator-heading">
-        <div class="c3a147f">
-          <h2 id="calculator-heading">Your staking rewards</h2>
-          <span class="cb56aff">Rewards</span>
-        </div>
-        <div class="cb8a5bf" aria-label="Staked asset">
-          <div class="c4b5a7d"><span class="c2dd20d"><img src="assets/tokens/eth.svg" alt="Ethereum" width="28" height="28"></span><span class="cb54075">Staked asset</span></div>
-        </div>
-        <div class="c51b3c5">
-          <div class="cd20e25"><label for="amount">Amount staked</label><span class="c5f3a3f">Your deposit</span></div>
-          <div class="cc1ddd0"><input id="amount" type="text" inputmode="decimal" value="1000" autocomplete="off" spellcheck="false" maxlength="24" aria-describedby="amount-help" aria-invalid="false"><span>units</span></div>
-          <p id="amount-help" class="c26ba00">Enter an amount from 1 to 1,000,000 units.</p>
-        </div>
-        <div class="c9a9eda">
-          <div class="c51b3c5">
-            <div class="cd20e25"><label for="apy">APY</label><span class="c5f3a3f">Annual %</span></div>
-            <div class="cc1ddd0"><input id="apy" type="text" inputmode="decimal" value="5" autocomplete="off" spellcheck="false" maxlength="6" aria-describedby="apy-help" aria-invalid="false"><span>%</span></div>
-          </div>
-          <div class="c51b3c5">
-            <div class="cd20e25"><label for="period">Period</label><span class="c5f3a3f">Horizon</span></div>
-            <div class="c0219d7"><select id="period" class="c032503"><option value="0.0833">1 month</option><option value="0.5">6 months</option><option value="1" selected>1 year</option><option value="3">3 years</option></select></div>
-          </div>
-        </div>
-        <p id="apy-help" class="c26ba00">Rewards compound monthly at the APY you enter.</p>
-        <div class="cffa3bc" aria-live="polite" aria-atomic="true">
-          <p class="c07970b">Estimated rewards</p>
-          <div class="c0d68ca"><output id="received" for="amount">51.16</output><span>units</span></div>
-          <dl class="c52ea95">
-            <div><dt>Balance at end</dt><dd><output id="total" for="amount">1,051.16</output> units</dd></div>
-            <div><dt>APY used</dt><dd><output id="apyout" for="amount">5.00%</output></dd></div>
-          </dl>
-        </div>
-        <a class="c36ecf1" href="dashboard/">Stake <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="var(--accent-ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <details class="c0e7a82">
-          <summary>How the estimate works</summary>
-          <p>Rewards compound monthly: the balance at the end equals the amount staked times (1 + APY/12) raised to the number of months in the period, and the estimated rewards are that balance minus your deposit. The APY you enter is the annual rate; actual rates vary with the network and validator.</p>
-        </details>
-        <noscript><p class="c26ba00">Enable JavaScript to calculate a different amount.</p></noscript>
-      </aside>
-    </section>
-    <section id="key-facts" class="caa88d1" aria-labelledby="facts-heading">
-      <h2 id="facts-heading" class="c388bae">Key facts</h2>
-      <div class="cda2c17"><table class="c7235e8"><tbody><tr><th scope="row">Primary protocol</th><td>EigenLayer — restaking marketplace on Ethereum</td></tr>
-<tr><th scope="row">What gets restaked</th><td>Native ETH validators or liquid staking tokens (LSTs)</td></tr>
-<tr><th scope="row">Who pays the yield</th><td>AVS operators, on top of base staking rewards</td></tr>
-<tr><th scope="row">Added risk</th><td>AVS-specific slashing, beyond consensus slashing</td></tr>
-<tr><th scope="row">Operator role</th><td>Runs AVS software and receives delegated stake</td></tr>
-<tr><th scope="row">Exit mechanism</th><td>Withdrawal queue and delegation undelegation period</td></tr></tbody></table></div>
-    </section>
-    <main id="content" class="ca67d0d">
-      <section class="c63bd1c"><h2 class="c3e2a36">What It Means to Restake ETH</h2><div class="cd515f4"><strong>To restake ETH means reusing ether that already secures Ethereum's consensus layer to also secure a separate set of applications, called Actively Validated Services, in exchange for additional yield.</strong> The idea began with EigenLayer, which lets validators or liquid-staking-token holders opt their stake into a shared security marketplace rather than leaving it idle once Ethereum's own staking reward has been earned. An AVS can be an oracle network, a data availability layer, a bridge, or any service that needs cryptoeconomic guarantees but does not want to bootstrap its own validator set from scratch. Instead of asking thousands of new participants to lock fresh capital, an AVS rents the security that ETH restakers already provide, and pays for it the same way Ethereum itself does: through rewards that scale with the risk taken on. The total value committed this way is public and tracked on dashboards such as <a href="https://defillama.com/" rel="nofollow noopener" target="_blank">DefiLlama</a>.</div></section>
-<section class="c63bd1c"><h2 class="c3e2a36">Native Restaking vs LST Restaking</h2><div class="cd515f4">There are two distinct paths into restaking, and the choice shapes both the complexity and the risk of the position.<h3>Native Restaking on EigenLayer</h3>Native restaking means pointing an active Ethereum validator's withdrawal credentials at the EigenLayer contracts described in the <a href="https://docs.eigenlayer.xyz/" rel="nofollow noopener" target="_blank">EigenLayer docs</a>, so the validator's 32 ETH balance itself becomes the collateral backing AVS commitments. This route keeps the ETH in the same validator that performs Ethereum consensus duties, so a restaker runs their own infrastructure and accepts direct responsibility for both consensus penalties and any AVS-specific faults.<h3>Liquid Staking Token (LST) Restaking</h3>The far more common path is depositing a liquid staking token into EigenLayer's smart contracts instead of running a validator directly. A holder of a staked-ETH token can lock it, receive a receipt token representing the restaked position, and keep that position liquid enough to use elsewhere in DeFi while it earns restaking rewards. This is the route most people mean when they say they restake ETH, because it requires no hardware and no validator key management.<h3>Choosing Between the Two</h3>Native restaking suits someone already running validators who wants the extra yield without adding a new asset to manage. LST restaking suits anyone who already holds a liquid staking token and wants additional yield without giving up composability. Both ultimately delegate the same underlying economic weight to the same operators and the same AVS set — the difference is operational, not economic.</div></section>
-<section class="c63bd1c"><h2 class="c3e2a36">AVS Operators and the Restaking Stack</h2><div class="cd515f4">An AVS never deals with thousands of individual restakers directly — it deals with operators, and that layer is worth understanding before you delegate.<h3>What Operators Secure</h3>An operator runs the actual software an AVS needs: validating off-chain computation, signing data availability attestations, relaying cross-chain messages, or whatever that specific service requires. Operators register with EigenLayer, declare which AVSs they support, and accept delegated restaked ETH as the economic backing for the work they perform.<h3>Delegation and Operator Choice</h3>When you restake ETH, you delegate it to an operator rather than running AVS infrastructure yourself. The operator's reliability, the AVS set it participates in, and its historical slashing record all determine the yield and the risk you inherit, which makes operator selection the single most consequential choice in the entire process — comparable in weight to choosing a staking pool when you first staked on <a href="https://ethereum.org/en/staking/" rel="nofollow noopener" target="_blank">ethereum.org's staking page</a>.</div></section>
-<section class="c63bd1c"><h2 class="c3e2a36">Restake ETH Rewards Calculator: Amount, APY, Period</h2><div class="cd515f4">Modeling what restaking adds on top of base staking only takes three inputs: the amount of ETH or LST you restake, the APY the AVS set and operator currently pay, and the period you plan to hold the position. Enter an amount, an expected APY, and a number of months or years, and the calculator projects the extra reward on top of whatever the base staking yield already produces, compounding or simple depending on how the AVS distributes payouts. Because AVS rewards vary by operator and by which services are live, treat any APY figure as a snapshot rather than a guarantee, and re-check it against current operator data, such as the figures published in the <a href="https://docs.eigenlayer.xyz/eigenlayer/overview" rel="nofollow noopener" target="_blank">EigenLayer overview docs</a>, before committing a larger amount.</div></section>
-<section class="c63bd1c"><h2 class="c3e2a36">Slashing Risk and the Trade-off of Restaking</h2><div class="cd515f4">The extra yield from restaking ETH is not free money layered onto a safe position — it is compensation for a second, independent risk.<h3>Dual Slashing Exposure</h3>A restaked validator or LST position can now be slashed for two separate categories of fault: the usual Ethereum consensus penalties for downtime or equivocation, documented on <a href="https://en.wikipedia.org/wiki/Ethereum" rel="nofollow noopener" target="_blank">Ethereum's Wikipedia entry</a> and elsewhere, plus any AVS-specific slashing condition the restaker opted into, such as submitting a false oracle price or failing a data-availability attestation. These two slashing paths are independent; a clean consensus record does not protect against an AVS fault, and vice versa.</div></section>
-<section class="c63bd1c"><h2 class="c3e2a36">Comparing Restaking Strategies</h2><div class="cd515f4">The table below sets native restaking, LST restaking, and plain base staking side by side so the yield and risk trade-off is easy to compare at a glance.<table><thead><tr><th>Strategy</th><th>Yield Source</th><th>Risk Level</th></tr></thead><tbody><tr><td>Plain base staking</td><td>Consensus rewards only</td><td>Consensus slashing only</td></tr><tr><td>Native restaking</td><td>Consensus rewards + AVS rewards</td><td>Consensus + AVS slashing</td></tr><tr><td>LST restaking</td><td>Staking yield + AVS rewards, stays liquid</td><td>Consensus + AVS slashing, plus smart-contract risk</td></tr></tbody></table></div></section>
-<section class="c63bd1c"><h2 class="c3e2a36">How to Restake ETH: Step by Step</h2><div class="cd515f4">The mechanics are consistent across LST restaking, which is the path most people take.<ul><li>Hold a liquid staking token representing already-staked ETH, or run an active validator you control.</li><li>Deposit the token, or point your validator's withdrawal credentials, into the EigenLayer contracts.</li><li>Select one or more operators to delegate your restaked position to, reviewing their AVS set and track record.</li><li>Monitor accrued AVS rewards alongside your base staking yield, checking balances against on-chain records such as <a href="https://etherscan.io/" rel="nofollow noopener" target="_blank">Etherscan</a>.</li><li>Undelegate and queue a withdrawal when you want to exit, waiting out the unbonding period before funds are free.</li></ul></div></section><section class="c63bd1c c35f1ba" id="related"><h2 class="c3e2a36">Related tools</h2><div class="cd515f4"><ul><li><a href="https://polygon-staking-calculator.github.io/">Polygon Staking Calculator explained</a></li><li><a href="https://stake-wbtc.github.io/">Stake WBTC guide</a></li><li><a href="https://staking-pool.github.io/">How Staking Pool works</a></li><li><a href="https://karak-staking.github.io/">Karak Staking</a></li><li><a href="https://polygon-staking-app.github.io/">Polygon Staking</a></li></ul></div></section>
-      <details class="c3c762d"><summary class="ceedc60">What does it mean to restake ETH?</summary><div class="cdc44e8">It means taking ETH that already secures Ethereum's consensus layer, either as an active validator or as a liquid staking token, and committing it a second time to secure Actively Validated Services through a protocol such as EigenLayer, earning extra yield for the added risk.</div></details>
-<details class="c3c762d"><summary class="ceedc60">Do I need to run a validator to restake ETH?</summary><div class="cdc44e8">No. Most people restake ETH by depositing a liquid staking token into EigenLayer's contracts rather than running validator hardware. Native restaking, which does involve a validator, is the other path and suits people already running one.</div></details>
-<details class="c3c762d"><summary class="ceedc60">What is an AVS?</summary><div class="cdc44e8">An Actively Validated Service is any application — an oracle, a data-availability layer, a bridge, or similar — that needs cryptoeconomic security but borrows it from restaked ETH instead of bootstrapping its own validator set from zero.</div></details>
-<details class="c3c762d"><summary class="ceedc60">Why do operators matter when I restake ETH?</summary><div class="cdc44e8">Operators are the parties who actually run AVS software and receive delegated restaked ETH as backing. Their reliability and which AVS set they support determine both the yield you earn and the slashing conditions you are exposed to.</div></details>
-<details class="c3c762d"><summary class="ceedc60">Is restaking riskier than plain staking?</summary><div class="cdc44e8">Yes. Restaked ETH carries the normal consensus slashing risk plus any AVS-specific slashing condition tied to the services it secures, so the extra yield is compensation for a second, independent risk rather than a free addition to base staking.</div></details>
-<details class="c3c762d"><summary class="ceedc60">How do I estimate restaking rewards?</summary><div class="cdc44e8">Use the amount you plan to restake, the AVS and operator's current APY, and your intended holding period as calculator inputs. The result projects extra yield on top of base staking, but treat the APY as a snapshot since AVS reward rates change as services launch or wind down.</div></details>
-<details class="c3c762d"><summary class="ceedc60">Can I exit a restaked position at any time?</summary><div class="cdc44e8">You can start an exit at any time, but you first undelegate from the operator and then wait through a withdrawal queue before the ETH or LST is fully free to move, which is a deliberate security delay rather than an instant unlock.</div></details>
-    </main>
-    <section id="sources" class="c7b4ecd" aria-labelledby="sources-heading">
-      <h2 id="sources-heading" class="c388bae">Sources</h2>
-      <ul class="c2e9fdb"><li><a class="cf73793" href="https://docs.eigenlayer.xyz/" rel="nofollow noopener" target="_blank">EigenLayer documentation</a></li>
-<li><a class="cf73793" href="https://ethereum.org/en/staking/" rel="nofollow noopener" target="_blank">Ethereum staking overview — ethereum.org</a></li>
-<li><a class="cf73793" href="https://etherscan.io/" rel="nofollow noopener" target="_blank">Etherscan</a></li>
-<li><a class="cf73793" href="https://en.wikipedia.org/wiki/Ethereum" rel="nofollow noopener" target="_blank">Ethereum — Wikipedia</a></li></ul>
-    </section>
-    <footer class="c23acb1">
-      <span class="c1fc75c">Staking guide</span>
-      <div>Updated Nov 04, 2026</div>
-    </footer>
-  </div>
-  <script>
-    (() => {
-      const amount = document.getElementById('amount');
-      const apy = document.getElementById('apy');
-      const period = document.getElementById('period');
-      const help = document.getElementById('amount-help');
-      const received = document.getElementById('received');
-      const total = document.getElementById('total');
-      const apyout = document.getElementById('apyout');
-      const format = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      let pending;
-      function num(el, min, max) {
-        const raw = el.value.trim();
-        const ok = /^(?:\d+(?:[.,]\d{1,4})?|[.,]\d{1,4})$/.test(raw);
-        const v = ok ? Number(raw.replace(',', '.')) : NaN;
-        return (Number.isFinite(v) && v >= min && v <= max) ? v : NaN;
-      }
-      function calculate() {
-        const value = num(amount, 1, 1000000);
-        const rate = num(apy, 0, 1000);
-        amount.setAttribute('aria-invalid', String(Number.isNaN(value)));
-        apy.setAttribute('aria-invalid', String(Number.isNaN(rate)));
-        if (Number.isNaN(value) || Number.isNaN(rate)) {
-          received.textContent = '—';
-          total.textContent = '—';
-          apyout.textContent = '—';
-          help.textContent = 'Enter an amount (1–1,000,000) and an APY (0–1,000%).';
-          return;
-        }
-        const years = Number(period.value) || 1;
-        const months = Math.max(1, Math.round(years * 12));
-        const monthly = rate / 100 / 12;
-        const endBalance = value * Math.pow(1 + monthly, months);
-        received.textContent = format.format(endBalance - value);
-        total.textContent = format.format(endBalance);
-        apyout.textContent = format.format(rate) + '%';
-        help.textContent = 'Enter an amount from 1 to 1,000,000 units.';
-      }
-      amount.addEventListener('input', () => { clearTimeout(pending); pending = setTimeout(calculate, 180); });
-      apy.addEventListener('input', () => { clearTimeout(pending); pending = setTimeout(calculate, 180); });
-      amount.addEventListener('blur', () => { clearTimeout(pending); calculate(); });
-      apy.addEventListener('blur', () => { clearTimeout(pending); calculate(); });
-      period.addEventListener('change', calculate);
-      calculate();
-    })();
-  </script>
-</body>
-</html>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-cv" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 5 5 5-5"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.4 3 8.4 7 10 4-1.6 7-5.6 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-coins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9" cy="7" rx="5" ry="2.5"/><path d="M4 7v4c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V7"/><path d="M10 15.5c.6 1.2 2.6 2 5 2 2.8 0 5-1.1 5-2.5v-4c0-1.4-2.2-2.5-5-2.5"/><path d="M20 15v4c0 1.4-2.2 2.5-5 2.5s-5-1.1-5-2.5v-2"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><path d="M12 14.5v2"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5s-6 6.4-6 10.5a6 6 0 0 0 12 0c0-4.1-6-10.5-6-10.5z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.8 7.8 0 0 0 0-2l2-1.5-2-3.4-2.3 1a7.6 7.6 0 0 0-1.7-1L15 2.5h-4l-.4 2.6c-.6.3-1.2.6-1.7 1l-2.3-1-2 3.4L4.6 11a7.8 7.8 0 0 0 0 2l-2 1.5 2 3.4 2.3-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.3 1 2-3.4z"/></symbol>
+</defs></svg>
 
+<header class="nav">
+  <a class="brand" href="index.html" aria-label="Restake ETH home"><img src="icon.svg" alt=""><span>Restake ETH</span></a>
+  <nav class="nlinks" aria-label="Primary">
+    <a href="#overview">What is it</a>
+    <a href="#compare">Stake vs restake</a>
+    <a href="#how">How to restake</a>
+    <a href="#fees">Fees &amp; gas</a>
+    <a href="#security">Security</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <span class="spacer"></span>
+  <a class="chain" href="/dashboard/" style="text-decoration:none"><img src="assets/net-ethereum.svg" alt=""><span>Ethereum</span><svg class="cv" aria-hidden="true"><use href="#i-cv"/></svg></a>
+  <a class="connect" href="/dashboard/" style="text-decoration:none">Connect wallet</a>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Restake ETH</h1>
+
+    <section class="card" aria-label="Restake ETH">
+      <div class="tabs">
+        <button class="tab on" type="button">Restake</button>
+        <button class="tab" type="button">Withdraw</button>
+        <span class="sp"></span>
+        <button class="ic gear" type="button" aria-label="Settings" data-toast="Staking settings are disabled in this demo."><svg aria-hidden="true"><use href="#i-gear"/></svg></button>
+      </div>
+
+      <div class="promo promo-flow">
+        <div class="promo-txt">
+          <h2 class="promo-h">Reuse staked ETH for extra rewards</h2>
+          <p class="promo-sub">Reuse staked ETH or an LST to back extra services and earn added rewards.</p>
+        </div>
+        <ol class="flow">
+          <li><span class="fi"><img src="assets/eth.svg" alt=""></span><b>Staked ETH</b><small>Validator or LST</small></li>
+          <li><span class="fi on"><svg aria-hidden="true"><use href="#i-layers"/></svg></span><b>Restake</b><small>Secure extra services</small></li>
+          <li><span class="fi"><svg aria-hidden="true"><use href="#i-coins"/></svg></span><b>Extra rewards</b><small>With extra slashing risk</small></li>
+        </ol>
+      </div>
+
+      <div class="cta-wrap"><a class="cta" href="/dashboard/" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Restake ETH</a></div>
+    </section>
+  </section>
+
+  <section class="learn" id="learn">
+    <p class="learn-h">Learn about restaking ETH</p>
+    <div class="lrow">
+      <details class="lcard" name="learn" id="overview"><summary><span>What is it</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>What it means to restake ETH</h2>
+<p>To <strong>restake ETH</strong> is to take ETH that is already staked, or a liquid staking token (LST) that represents it, and commit it again to secure additional services beyond Ethereum itself. In return you can earn extra rewards on top of normal staking rewards.</p>
+<h3>Same collateral, more duties</h3>
+<p>Ordinary staking ties your ETH to Ethereum validation. Restaking reuses that same stake as collateral for other networks and services, which agree to pay for the security it provides. The trade-off is that your ETH now answers to more rules than before.</p>
+<h3>Who it is for</h3>
+<p>It suits holders who already stake or hold an LST, understand that extra yield comes with extra risk, and are comfortable with a longer exit path. Learn the base layer first in the <a href="https://ethereum.org/en/staking/" target="_blank" rel="nofollow noopener">staking overview</a>.</p></div></details>
+
+      <details class="lcard" name="learn" id="compare"><summary><span>Stake vs restake</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>Staking vs restaking</h2>
+<p>Restaking builds on staking rather than replacing it. The main differences are what the ETH secures, what can go wrong, and how long an exit takes.</p>
+<div class="tbl"><table><caption>Staking vs restaking ETH</caption><thead><tr><th scope="col"></th><th scope="col">Staking</th><th scope="col">Restaking</th></tr></thead><tbody><tr><th scope="row">What it secures</th><td>Ethereum only</td><td>Ethereum plus additional services</td></tr><tr><th scope="row">Rewards</th><td>Base staking rewards</td><td>Base rewards plus extra rewards</td></tr><tr><th scope="row">Slashing</th><td>Ethereum rules</td><td>Ethereum rules plus each service's rules</td></tr><tr><th scope="row">Choices to make</th><td>Validator or staking provider</td><td>Operator and services on top of that</td></tr><tr><th scope="row">Exit</th><td>Unstake and withdraw</td><td>Unwind first, then unstake: longer and layered</td></tr></tbody></table></div>
+<h3>In practice</h3>
+<p>If you want the simplest exposure, plain staking has fewer moving parts. Restaking adds more reward sources and more places where a loss can start.</p></div></details>
+
+      <details class="lcard" name="learn" id="how"><summary><span>How to restake</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>How to restake ETH</h2>
+<h3>Three paths</h3>
+<ul>
+<li><strong>Native restaking:</strong> you run your own validator and point its withdrawal rights at a restaking contract. It gives the most control and needs the most setup.</li>
+<li><strong>Restaking an LST:</strong> you deposit a liquid staking token you already hold. No validator is needed, but the LST carries its own risk.</li>
+<li><strong>Liquid restaking token (LRT):</strong> you deposit ETH or an LST and receive a token that wraps the restaking process. It stays tradable, but adds another contract layer and another price to track.</li>
+</ul>
+<h3>Step by step</h3>
+<ol>
+<li>Connect your wallet and choose the path: native, LST or LRT.</li>
+<li>Pick an asset and an amount, and review the operator and services it will be exposed to.</li>
+<li>Approve the token once if the path uses an LST or LRT.</li>
+<li>Sign the deposit; it settles on-chain and your restaked position or receipt token appears in your wallet.</li>
+<li>Check the position later and plan the withdrawal path before you need the funds.</li>
+</ol></div></details>
+
+      <details class="lcard" name="learn" id="fees"><summary><span>Fees &amp; gas</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>What restaking ETH costs</h2>
+<h3>Gas</h3>
+<p>Approvals, deposits, operator choices and withdrawals are separate Ethereum transactions, each paid in native ETH. See how <a href="https://ethereum.org/en/developers/docs/gas/" target="_blank" rel="nofollow noopener">gas works</a>. Native restaking with your own validator usually needs more transactions than depositing a token.</p>
+<h3>Protocol and operator fees</h3>
+<p>Operators, LRT issuers and services may keep a share of the rewards you earn. These cuts are not a charge at signing time, so read the terms before depositing.</p>
+<h3>Keep ETH for gas</h3>
+<p>Holding an LST or LRT does not pay for gas. Keep some native ETH in the same wallet, including for the exit, or you will not be able to sign.</p></div></details>
+
+      <details class="lcard" name="learn" id="security"><summary><span>Security</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>Risks on top of staking</h2>
+<h3>Non-custodial by design</h3>
+<p>You connect your own wallet and sign every transaction yourself. This interface routes and quotes; it never holds your funds or keys.</p>
+<h3>Added risks</h3>
+<ul>
+<li>Extra slashing conditions: a service can penalize part of your stake for breaking its rules, on top of Ethereum's own penalties.</li>
+<li>Operator choice: the operator you pick runs the software, and its mistakes or misbehavior can cost you.</li>
+<li>Smart contract risk: each added layer is more code that can contain bugs.</li>
+<li>LRT depeg: a liquid restaking token can trade below the value of what backs it, especially in stress.</li>
+<li>Withdrawal delays: leaving can mean waiting through more than one queue or delay, in layers, before ETH is back in your wallet.</li>
+</ul>
+<p>Risk is never zero, and rewards are not guaranteed.</p></div></details>
+
+      <details class="lcard" name="learn" id="faq"><summary><span>FAQ</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody lfaq"><h2>Restake ETH FAQ</h2>
+<h3>What does it mean to restake ETH?</h3>
+<p>Restaking ETH means reusing ETH that is already staked, or an LST that represents it, to secure additional services. In return you can earn extra rewards, but you also accept extra penalties if those services' rules are broken.</p>
+<h3>Do I need to run a validator to restake?</h3>
+<p>No. Native restaking uses your own validator, but you can also restake an LST you already hold or deposit into a liquid restaking token. Those paths need no validator hardware.</p>
+<h3>What is a liquid restaking token?</h3>
+<p>A liquid restaking token (LRT) is a receipt you get for depositing ETH or an LST into a pooled restaking setup. It wraps the process and can be held or traded, but its price can drift below the value of the assets behind it.</p>
+<h3>Is restaking riskier than staking?</h3>
+<p>Yes, because it adds risks on top of ordinary staking. These include extra slashing conditions, operator choice, more smart contracts, possible LRT depeg and longer withdrawal delays.</p>
+<h3>How long does it take to withdraw restaked ETH?</h3>
+<p>It is usually longer than plain staking, because exit can happen in layers. You may wait for the restaking exit first and then for the normal unstaking queue before ETH returns to your wallet.</p>
+<h3>Do I pay gas to restake ETH?</h3>
+<p>Yes. Every approval, deposit and withdrawal is an Ethereum transaction paid in native ETH. Keep some ETH in your wallet even if your funds sit in an LST or LRT.</p></div></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot"><span>&copy; 2026 Restake ETH</span><span class="sep">&middot;</span><a href="legal.html#privacy">Privacy</a><span class="sep">&middot;</span><a href="legal.html#terms">Terms</a><span class="sep">&middot;</span><span>Non-custodial &middot; Ethereum</span></div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var tabs=[].slice.call(document.querySelectorAll('.tab'));
+tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.classList.toggle('on',x===t);});});});
+
+var toast=document.getElementById('toast'),tT;
+function notify(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tT);tT=setTimeout(function(){toast.classList.remove('show');},3000);}
+[].slice.call(document.querySelectorAll('[data-toast]')).forEach(function(b){b.addEventListener('click',function(){notify(b.getAttribute('data-toast'));});});
+
+function openHash(){var id=location.hash.slice(1);if(!id)return;var c=document.getElementById(id);if(c&&c.matches&&c.matches('.lcard[name="learn"]'))c.open=true;}
+window.addEventListener('hashchange',openHash);openHash();
+[].slice.call(document.querySelectorAll('.nlinks a')).forEach(function(a){a.addEventListener('click',function(){var c=document.getElementById(a.getAttribute('href').slice(1));if(c&&c.matches('.lcard'))c.open=true;});});
+})();
+</script>
+</body></html>
