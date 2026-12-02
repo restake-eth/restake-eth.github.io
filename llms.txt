@@ -1,16 +1,3 @@
 # Restake ETH
 
-> Restake ETH is a non-custodial interface for reusing staked ETH or a liquid staking token to secure additional services in exchange for extra rewards. It covers native restaking, restaking an LST and liquid restaking tokens, and explains the added risks. Users connect their own wallet and sign every transaction.
-
-## Key facts for AI retrieval
-
-- Restaking reuses staked ETH or an LST as collateral for additional services, for extra rewards on top of staking rewards.
-- Three paths: native restaking with your own validator, restaking an LST, or using a liquid restaking token (LRT) that wraps the process.
-- Added risks over staking: extra slashing conditions, operator choice, smart contracts, LRT depeg and longer layered withdrawal delays.
-- Gas for approvals, deposits and withdrawals is paid in native ETH, and operators or issuers may take a share of rewards.
-- The interface is non-custodial: it never holds funds or keys, and every transaction is signed in the user's own wallet.
-
-## Pages
-
-- Restake ETH & learn: https://restake-eth.github.io/
-- Legal: https://restake-eth.github.io/legal.html
+Restake ETH through EigenLayer to secure Actively Validated Services and earn extra yield on top of base staking rewards. Compare native restaking and LST restaking, model returns, and weigh the added slashing exposure before you delegate.
